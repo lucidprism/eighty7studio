@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Videos &amp; Live | Eighty7 Studio</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo">Eighty7 Studio</a>
+      <nav class="main-nav">
+        <a href="index.html#gallery">Gallery</a>
+        <a href="index.html#shop">Shop</a>
+        <a href="index.html#upcoming">Upcoming</a>
+        <a href="index.html#about">About</a>
+        <a href="live.html" class="nav-live-pill">Studio TV</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Featured Video / Future Live Stream -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Process Videos &amp; Future Livestreams</span>
+        <h1>Eighty7 Studio TV</h1>
+        <p>Speedpaints, studio vlogs, behind-the-scenes printmaking, and upcoming live sessions.</p>
+      </div>
+
+      <!-- Single Featured Video Player -->
+      <div class="featured-video-container">
+        <div class="video-wrapper">
+          <!-- Replace VIDEO_ID_HERE with the ID from any YouTube video URL (the part after v=) -->
+          <iframe
+            src="https://youtube.com"
+            title="Eighty7 Studio Featured Video"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+
+      <!-- Subscribe & Support Bar -->
+      <div class="stream-footer-bar">
+        <div class="stream-status-info">
+          <h3>Watch &amp; Subscribe on YouTube</h3>
+          <p>Subscribe to the channel to catch new art process videos and get notified when live streams launch.</p>
+        </div>
+        <div class="stream-actions">
+          <!-- Replace YOUR_HANDLE with your YouTube @handle -->
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Subscribe on YouTube</a>
+          <a href="index.html#shop" class="btn btn-outline">Browse the Shop</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent YouTube Uploads Grid -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Recent Studio Videos</h2>
+        <p>Catch up on recent drawings, tutorials, and studio updates.</p>
+      </div>
+
+      <div class="video-grid">
+        <!-- Video Card 1 -->
+        <div class="video-card">
+          <div class="video-wrapper">
+            <iframe
+              src="https://youtube.com"
+              title="Studio Video 1"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-info">
+            <h3>Sketchbook Tour &amp; Process</h3>
+            <p>A closer look at recent earthy illustrations and color studies.</p>
+          </div>
+        </div>
+
+        <!-- Video Card 2 -->
+        <div class="video-card">
+          <div class="video-wrapper">
+            <iframe
+              src="https://youtube.com"
+              title="Studio Video 2"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-info">
+            <h3>Behind the Scenes: Making Prints</h3>
+            <p>How Eighty7 Studio artwork goes from digital canvas to archival paper.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; <span id="year"></span> Eighty7 Studio • Jennifer Alan. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
