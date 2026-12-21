@@ -478,3 +478,30 @@ img {
   color: var(--text-muted);
   font-size: 0.92rem;
 }
+/* 1. Prevent grid items from blowing out past their column tracks */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  min-width: 0; /* Crucial fix for CSS Grid blowout */
+  overflow: hidden;
+}
+
+/* 2. Give the image wrapper a consistent shape */
+.product-image {
+  width: 100%;
+  aspect-ratio: 4 / 5; /* Adjust to 1 / 1 for square or 4 / 3 for landscape */
+  overflow: hidden;
+  background-color: #1a1a1a; /* Subtle fallback while loading */
+}
+
+/* 3. Force the image to shrink and fit inside the container */
+.product-image img {
+  width: 100%;
+  height: 100%;
+  display: block; /* Removes tiny bottom whitespace gap */
+  object-fit: cover; /* Fills the box cleanly without squishing; use 'contain' if you never want edges cropped */
+}
