@@ -8,6 +8,14 @@
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .center-logo {
+      display: block;
+      margin: 0 auto 1rem;
+      max-width: 100%;
+      width: 300px;
+    }
+  </style>
 </head>
 <body>
 
@@ -26,18 +34,10 @@
   </header>
 
   <!-- Hero Section -->
-<style>
-  .center-logo {
-    display: block;
-    margin: 0 auto;
-    max-width: 100%; /* Keeps it responsive on mobile */
-    width: 300px;
-  }
-</style>
   <section class="hero">
     <div class="container hero-content">
       <span class="badge">Original Art &amp; Independent Design</span>
-        <img src="images/Logo Final.png" class="center-logo" alt="Studio Eighty 7 Logo" width="300">
+      <img src="images/Logo Final.png" class="center-logo" alt="Studio Eighty7 Logo" width="300" />
       <p class="tagline">“My Name is Jennifer Alan and these are my designs.”</p>
       <div class="hero-actions">
         <a href="#shop" class="btn btn-primary">Browse the Shop</a>
@@ -55,7 +55,7 @@
       </div>
 
       <div class="gallery-grid">
-        <!-- Artwork Item 1 (Replace src with 'images/your-art-1.jpg') -->
+        <!-- Artwork Item 1 -->
         <article class="art-card" data-title="Botanical Study No. 1" data-medium="Digital Illustration • 2026" data-desc="Warm earth-toned illustration exploring organic textures and linework.">
           <div class="art-frame">
             <img src="https://placehold.co" alt="Botanical Study No. 1" />
@@ -107,21 +107,21 @@
     <div class="container">
       <div class="section-header">
         <h2>Studio Shop</h2>
-        <p>Prints, stickers, and small-batch goods. Secure checkout via PayPal or Square.</p>
+        <p>Prints, stickers, and small-batch goods. Click any image for a closer view.</p>
       </div>
 
       <div class="shop-grid">
         <!-- Product 1 -->
         <div class="product-card">
           <div class="product-image">
-            <img src="images/mock shirts.jpg" alt="studio eighty7 logo shirts" />
+            <img src="images/mock shirts.jpg" alt="Studio Eighty7 Logo Shirts" />
           </div>
           <div class="product-details">
             <div class="product-top">
               <h3>Studio Eighty7 Logo Shirts</h3>
               <span class="price">$25.00</span>
             </div>
-            <p>Printed on a Bella + Canva cotton shirt.</p>
+            <p>Printed on a Bella + Canvas cotton shirt.</p>
             <a href="https://paypal.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Buy Now</a>
           </div>
         </div>
@@ -171,11 +171,10 @@
       <!-- Featured Video / Future Live Player -->
       <div class="featured-video-container">
         <div class="video-wrapper">
-          <!-- Replace VIDEO_ID_HERE with your YouTube video ID (the letters/numbers after v= in the URL) -->
+          <!-- Replace VIDEO_ID_HERE with your actual YouTube video ID -->
           <iframe
             src="https://youtube.com"
             title="Studio Eighty7 Featured Video"
-            frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen>
           </iframe>
@@ -189,7 +188,6 @@
           <p>Subscribe to catch new art process videos and get notified when live streams launch.</p>
         </div>
         <div class="stream-actions">
-          <!-- Replace YOUR_HANDLE with your YouTube @handle -->
           <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Subscribe on YouTube</a>
         </div>
       </div>
@@ -201,7 +199,6 @@
             <iframe
               src="https://youtube.com"
               title="Studio Video 1"
-              frameborder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen>
             </iframe>
@@ -217,7 +214,6 @@
             <iframe
               src="https://youtube.com"
               title="Studio Video 2"
-              frameborder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen>
             </iframe>
@@ -285,7 +281,7 @@
     </div>
   </footer>
 
-  <!-- Lightbox Modal for Gallery -->
+  <!-- Shared Lightbox Modal for Gallery & Shop -->
   <div id="lightbox" class="lightbox" aria-hidden="true">
     <div class="lightbox-content">
       <button id="lightbox-close" class="lightbox-close" aria-label="Close preview">&times;</button>
@@ -299,37 +295,24 @@
   </div>
 
   <script src="script.js"></script>
-  <!-- Add this once near the bottom of your <body> -->
-<dialog id="image-lightbox" class="lightbox">
-  <button type="button" class="lightbox-close" aria-label="Close image">&times;</button>
-  <img id="lightbox-img" src="" alt="" />
-</dialog>
-<script>
-  const lightbox = document.getElementById('image-lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const closeBtn = lightbox.querySelector('.lightbox-close');
+  <script>
+    // Open shop product images in the existing lightbox modal
+    document.querySelectorAll('.product-image img').forEach((img) => {
+      img.addEventListener('click', () => {
+        const card = img.closest('.product-card');
+        const lb = document.getElementById('lightbox');
 
-  // Open full view when any product image is clicked
-  document.querySelectorAll('.product-image img').forEach((img) => {
-    img.addEventListener('click', () => {
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt;
-      lightbox.showModal();
+        document.getElementById('lightbox-img').src = img.src;
+        document.getElementById('lightbox-img').alt = img.alt;
+        document.getElementById('lightbox-title').textContent = card.querySelector('h3').textContent;
+        document.getElementById('lightbox-medium').textContent = card.querySelector('.price').textContent;
+        document.getElementById('lightbox-desc').textContent = card.querySelector('p').textContent;
+
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden', 'false');
+      });
     });
-  });
-
-  // Close when clicking the X button
-  closeBtn.addEventListener('click', () => {
-    lightbox.close();
-  });
-
-  // Close when clicking outside the image on the dark backdrop
-  lightbox.addEventListener('click', (event) => {
-    if (event.target === lightbox) {
-      lightbox.close();
-    }
-  });
-</script>
-
+  </script>
+<script src="script.js"></script>
 </body>
 </html>
