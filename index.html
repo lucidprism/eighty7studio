@@ -299,5 +299,37 @@
   </div>
 
   <script src="script.js"></script>
+  <!-- Add this once near the bottom of your <body> -->
+<dialog id="image-lightbox" class="lightbox">
+  <button type="button" class="lightbox-close" aria-label="Close image">&times;</button>
+  <img id="lightbox-img" src="" alt="" />
+</dialog>
+<script>
+  const lightbox = document.getElementById('image-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const closeBtn = lightbox.querySelector('.lightbox-close');
+
+  // Open full view when any product image is clicked
+  document.querySelectorAll('.product-image img').forEach((img) => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.showModal();
+    });
+  });
+
+  // Close when clicking the X button
+  closeBtn.addEventListener('click', () => {
+    lightbox.close();
+  });
+
+  // Close when clicking outside the image on the dark backdrop
+  lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox) {
+      lightbox.close();
+    }
+  });
+</script>
+
 </body>
 </html>
